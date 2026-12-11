@@ -37,6 +37,7 @@ Without this plugin, a player who gets a refused message gets no radar update th
 - The client gets the same entries that the game built, split across two messages instead of one. The radar shows every player that the game meant to show.
 - There is no delay. The parts are sent in the same tick as the original message. Version 1 of the plugin sent them one server frame later.
 - Nothing changes for messages of 255 bytes or less. On a server with fewer than about 37 players on a radar, the plugin never splits a message.
+- The radar also shows players that the client already gets through normal entity updates (players near the client's view). `UpdateRadar` adds the positions of the other players. On de_dust2 with players close together, the radar looked almost the same with and without the plugin. The difference is in players far from the view.
 
 ## Requirements
 
@@ -82,6 +83,7 @@ Tested on a local CS:S server, 32v32 (64 bots, or 63 bots and one real client):
 - A test plugin decoded every message that was sent (214,696 entries). Each entry matched the player's real position.
 - Each of the 1107 oversized messages became exactly two parts: 36 entries, then the remaining entries. Both parts went in the same tick, to the same recipient.
 - A real client logged the messages it got (`net_showmsg svc_UserMessage`). With the plugin, it got pairs of 253 and up to 183 bytes, which is 62 players. Without the plugin, it never got more than 36 players in one message.
+- In a second client run, all 64 players stayed alive (`bot_dont_shoot 1`), and the client watched as a dead CT for about 2 minutes. Without the plugin, the client got 0 `UpdateRadar` messages, and the server refused 8379. With the plugin, it got 358: 179 pairs of split parts and no refusals. Screenshots of the radar showed teammate dots in both runs, because the client saw those players through normal entity updates.
 
 ## Build
 
