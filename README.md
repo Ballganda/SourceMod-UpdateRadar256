@@ -97,3 +97,7 @@ Tested on a local CS:S server, 32v32 (64 bots, or 63 bots and one real client):
 ```
 
 The build compiles `scripting/*.sp` into `plugins/*.smx`. It fails on any compiler warning. `-Deploy` copies the `.smx` to that SourceMod install.
+
+## License
+
+GNU General Public License v3.0. See [LICENSE](LICENSE).
